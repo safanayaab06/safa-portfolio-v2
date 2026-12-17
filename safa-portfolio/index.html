@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safa Nayaab Nabeel | Portfolio</title>
+  <meta name="description" content="Portfolio of Safa Nayaab Nabeel, a Computer Science and Engineering student in Hassan, Karnataka.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <!-- Shared styles: base, then page layouts, then responsive and print rules -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/head.js"></script>
+</head>
+<body class="page-index">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: the same navigation appears on all seven pages.
+       aria-current="page" marks the active page. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Safa Nayaab Nabeel</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Opening spread: stepped name on the left, portrait on the right -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-name"><span>Safa </span><span>Nayaab </span><span>Nabeel</span></h1>
+        <p class="hero-intro">I'm a Computer Science and Engineering student at Rajeev Institute of Technology in Hassan, Karnataka, graduating in 2028. My projects are web applications, from a weather dashboard to an API testing platform.</p>
+        <div class="actions">
+          <a class="button" href="projects.html">See my projects</a>
+          <a class="button button--line" href="contact.html">Get in touch</a>
+          <a class="text-link" href="resume.html">Read my resume</a>
+        </div>
+      </div>
+      <!-- To change the photo, replace assets/images/portrait.jpg -->
+      <figure class="hero-portrait">
+        <img class="portrait" src="assets/images/portrait.jpg" alt="Portrait of Safa Nayaab Nabeel">
+        <figcaption>Hassan, Karnataka, India</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <a class="text-link" href="projects.html">All five projects</a>
+      </div>
+      <ul class="index-list">
+        <li><a href="projects.html#trace">
+          <span class="index-name">TRACE 2.0</span>
+          <span class="index-meta">API testing and observability platform</span>
+          <span class="index-meta">In development</span>
+        </a></li>
+        <li><a href="projects.html#atmosiq">
+          <span class="index-name">AtmosIQ</span>
+          <span class="index-meta">Weather dashboard with a five-day forecast</span>
+          <span class="index-meta">Deployed</span>
+        </a></li>
+        <li><a href="projects.html#visualvault">
+          <span class="index-name">VisualVault</span>
+          <span class="index-meta">Image library that runs in the browser</span>
+          <span class="index-meta"></span>
+        </a></li>
+        <li><a href="projects.html#lectureflow">
+          <span class="index-name">LectureFlow AI</span>
+          <span class="index-meta">Lecture transcription and study tracking</span>
+          <span class="index-meta">In development</span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="band" aria-labelledby="beyond-title">
+      <div class="wrap section split">
+        <h2 id="beyond-title">Alongside the degree</h2>
+        <div>
+          <p>I'm Vice President of the Rotaract Club of Rajeev Institute of Technology for 2026&ndash;27, and previously served as its Professional Development Director.</p>
+          <p><a class="text-link" href="about.html">More about me</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Safa Nayaab Nabeel</p>
+        <p class="footer-note">Hassan, Karnataka, India. &copy; 2026</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:safanayaab06@gmail.com">Email</a></li>
+        <li><a href="https://github.com/safanayaab06" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/safa-nayaab-nabeel-390207432/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" aria-label="Back to top">Top</button>
+
+  <!-- jQuery is stored locally so the site also works without internet -->
+  <script src="js/vendor/jquery-3.6.1.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

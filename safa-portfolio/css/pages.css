@@ -1,0 +1,180 @@
+/* ==========================================================================
+   pages.css
+   Layout for individual pages. Each block is labelled with its page.
+   ========================================================================== */
+
+/* ---------- Home: opening spread ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  min-height: calc(100vh - 5rem);
+}
+.hero-copy {
+  align-self: center;
+  padding: 3rem 2.5rem 4rem max(var(--gutter), calc((100vw - var(--max)) / 2));
+}
+/* The stepped name is the signature of the design */
+.hero-name { font-size: clamp(4.25rem, 11.5vw, 10rem); line-height: 0.92; letter-spacing: -0.015em; margin: 0 0 2.25rem; }
+.hero-name span { display: block; animation: name-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-name span:nth-child(2) { padding-left: 0.85em; animation-delay: 0.1s; }
+.hero-name span:nth-child(3) { padding-left: 0.3em; animation-delay: 0.2s; }
+@keyframes name-rise { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; transform: none; } }
+.hero-intro { font-size: 1.15rem; max-width: 46ch; }
+
+.hero-portrait {
+  margin: 0; background: var(--oxblood); color: var(--ivory);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem);
+}
+/* The photo keeps its own proportions: never cropped, stretched or filtered */
+.portrait {
+  display: block; width: auto; height: auto;
+  max-width: 100%; max-height: min(70vh, 40rem);
+}
+.hero-portrait figcaption { font-family: var(--serif); font-style: italic; font-size: 1.15rem; margin-top: 1.25rem; }
+
+/* Home: contents list of projects */
+.section { padding-top: var(--space-section); padding-bottom: var(--space-section); }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
+.section-head h2 { margin: 0; }
+
+.index-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--charcoal); }
+.index-list li { border-bottom: 1px solid var(--rule); }
+.index-list a {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr);
+  gap: 0.25rem 2rem; align-items: baseline;
+  padding: 1.5rem 0; color: var(--charcoal); text-decoration: none;
+  transition: padding 0.25s, color 0.25s;
+}
+.index-list a:hover, .index-list a:focus-visible { color: var(--oxblood); padding-left: 0.75rem; }
+.index-name { font-family: var(--serif); font-size: clamp(1.75rem, 3.5vw, 2.6rem); line-height: 1.15; }
+.index-meta { color: var(--charcoal-soft); font-size: 0.95rem; }
+
+.band { background: var(--ivory-deep); }
+
+/* ---------- About ---------- */
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 4rem; align-items: start; }
+.about-portrait { margin: 0; background: var(--ivory-deep); padding: clamp(1rem, 3vw, 2rem); display: flex; justify-content: center; }
+.about-text .lead { font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.35; max-width: 30ch; }
+
+.roles { list-style: none; margin: 0; padding: 0; }
+.roles li { padding: 0 0 1.5rem; }
+.roles li + li { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+.roles h3 { margin-bottom: 0.25rem; }
+.roles p { margin: 0; color: var(--charcoal-soft); }
+
+/* ---------- Education ---------- */
+.degree-title { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2rem; margin: 2rem 0 0; }
+.facts div { border-top: 1px solid var(--rule); padding-top: 0.75rem; }
+.facts dt { font-size: 0.9rem; color: var(--charcoal-soft); }
+.facts dd { margin: 0.15rem 0 0; font-family: var(--serif); font-size: 1.6rem; line-height: 1.3; }
+.facts .facts-score { grid-column: 1 / -1; }
+.facts .facts-score dd { font-size: clamp(5rem, 14vw, 9rem); line-height: 1; color: var(--oxblood); }
+.facts .facts-score dd small { font-size: 0.3em; color: var(--charcoal-soft); }
+
+/* ---------- Skills: category tabs ---------- */
+.skills-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem 4rem; align-items: start; }
+.tablist { display: none; flex-direction: column; border-top: 1px solid var(--rule); }
+.js .tablist { display: flex; }
+.tab {
+  font: 400 1.75rem/1.25 var(--serif); text-align: left;
+  padding: 0.85rem 0 0.85rem 1rem; cursor: pointer;
+  background: none; color: var(--charcoal);
+  border: 0; border-bottom: 1px solid var(--rule); border-left: 4px solid transparent;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.tab:hover { color: var(--oxblood); }
+.tab[aria-selected="true"] { border-left-color: var(--oxblood); background: var(--ivory-deep); color: var(--oxblood); }
+.panel h2 { font-size: 2rem; }
+html:not(.js) .skills-layout { display: block; }
+html:not(.js) .panel { margin-bottom: 3rem; }
+
+.skill-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--charcoal); }
+.skill-list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.skill-name { font-family: var(--serif); font-size: 1.6rem; line-height: 1.25; }
+.skill-use { font-size: 0.95rem; color: var(--charcoal-soft); }
+
+/* ---------- Projects: filters and expandable rows ---------- */
+.filters { display: none; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.js .filters { display: flex; }
+.filter {
+  font: 500 0.95rem var(--sans); padding: 0.65rem 1.15rem; cursor: pointer;
+  background: transparent; color: var(--charcoal);
+  border: 1px solid var(--rule); border-radius: 2px;
+}
+.filter:hover { border-color: var(--oxblood); color: var(--oxblood); }
+.filter[aria-pressed="true"] { background: var(--oxblood); border-color: var(--oxblood); color: var(--ivory); }
+.filter-status { font-size: 0.9rem; color: var(--charcoal-soft); margin-bottom: 1.5rem; }
+
+.project { border-top: 1px solid var(--rule); scroll-margin-top: 6rem; }
+.project:last-of-type { border-bottom: 1px solid var(--rule); }
+.project-summary {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr);
+  gap: 0.75rem 2rem; align-items: start; padding: 2rem 0;
+}
+.project-name { font-size: clamp(2rem, 4vw, 3rem); margin: 0; }
+.project-blurb { margin: 0 0 0.5rem; }
+.project-status { display: block; font-weight: 500; font-size: 0.95rem; color: var(--oxblood); }
+.details-toggle {
+  display: none; justify-self: end;
+  font: 500 0.95rem var(--sans); padding: 0.65rem 1rem; cursor: pointer;
+  background: transparent; color: var(--oxblood);
+  border: 1px solid var(--oxblood); border-radius: 2px; white-space: nowrap;
+}
+.details-toggle:hover, .details-toggle[aria-expanded="true"] { background: var(--oxblood); color: var(--ivory); }
+.js .details-toggle { display: inline-block; }
+.js .project-details { display: none; } /* opened with jQuery slideDown */
+
+.details-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem 2rem; padding: 0 0 2.5rem; }
+.details-grid h3 { font: 500 1rem var(--sans); margin: 0 0 0.5rem; }
+.stack { margin: 0; padding: 0; list-style: none; }
+.stack li { padding: 0.45rem 0; border-bottom: 1px dotted var(--rule); }
+.stack strong { font-weight: 500; }
+
+/* Clearly marks information that has not been supplied yet */
+.pending {
+  display: inline-block; max-width: 100%;
+  border: 1px dashed var(--oxblood); padding: 0.5rem 0.8rem;
+  color: var(--oxblood); font-size: 0.95rem;
+}
+
+/* ---------- Resume (web version and printed PDF share this markup) ---------- */
+.resume-sheet { max-width: 60rem; }
+.resume-head h2 { font-size: clamp(2.25rem, 5vw, 3.25rem); margin-bottom: 0.25rem; }
+.resume-head p { margin-bottom: 0.25rem; }
+.contact-line { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; padding: 0; margin: 0.75rem 0 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.resume-section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.5rem 2rem; border-top: 1px solid var(--rule); padding: 1.5rem 0 0.5rem; margin-top: 1rem; }
+.resume-section h3 { font-size: 1.35rem; color: var(--oxblood); margin: 0; }
+.resume-item { margin-bottom: 1rem; }
+.resume-item h4 { font: 700 1rem var(--sans); margin: 0; }
+.resume-item p { margin: 0; }
+.resume-meta { color: var(--charcoal-soft); font-size: 0.92em; overflow-wrap: anywhere; }
+
+.js-print { display: none; }
+.js .js-print { display: inline-block; }
+
+/* ---------- Contact ---------- */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 4rem; align-items: start; }
+.direct { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--charcoal); }
+.direct li { border-bottom: 1px solid var(--rule); padding: 1.1rem 0; }
+.direct span { display: block; font-size: 0.9rem; color: var(--charcoal-soft); }
+.direct a, .direct strong { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; overflow-wrap: anywhere; }
+
+.form-note { background: var(--ivory-deep); border-left: 4px solid var(--oxblood); padding: 0.9rem 1.1rem; }
+html:not(.js) .contact-form { display: none; }
+.field { margin-bottom: 1.35rem; }
+.field label { display: block; font-weight: 500; margin-bottom: 0.35rem; }
+.field input, .field textarea {
+  width: 100%; font: 400 1rem var(--sans); color: var(--charcoal);
+  background: #fbf8f0; border: 1px solid #8d8172; border-radius: 2px; padding: 0.85rem 0.9rem;
+}
+.field textarea { min-height: 11rem; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--oxblood); }
+.field.has-error input, .field.has-error textarea { border: 2px solid var(--oxblood); }
+.field-error { display: block; min-height: 0; margin-top: 0.3rem; font-size: 0.9rem; font-weight: 500; color: var(--oxblood); }
+.field-hint { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: var(--charcoal-soft); }
+.form-summary { color: var(--oxblood); font-weight: 500; }
+.ready { display: none; margin-top: 2rem; border-top: 3px solid var(--oxblood); padding-top: 1.25rem; }
+.ready pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 400 0.95rem/1.6 var(--sans); background: var(--ivory-deep); padding: 1rem; margin: 0; }
+.copy-status { margin: 0.75rem 0 0; font-weight: 500; }

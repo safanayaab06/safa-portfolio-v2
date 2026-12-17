@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Safa Nayaab Nabeel</title>
+  <meta name="description" content="Projects by Safa Nayaab Nabeel: TRACE 2.0, AtmosIQ, VisualVault, LectureFlow AI and more.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <!-- Shared styles: base, then page layouts, then responsive and print rules -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/head.js"></script>
+</head>
+<body class="page-projects">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: the same navigation appears on all seven pages.
+       aria-current="page" marks the active page. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Safa Nayaab Nabeel</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap page-head">
+      <h1 class="page-title">Projects</h1>
+      <p class="standfirst">Five projects. Two are still in development, and one is waiting for its details.</p>
+    </div>
+
+    <div class="wrap page-body">
+      <!-- Category filters, controlled by js/projects.js -->
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="fullstack" aria-pressed="false">Full-stack</button>
+        <button type="button" class="filter" data-filter="frontend" aria-pressed="false">Frontend</button>
+        <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI and learning</button>
+      </div>
+      <p class="filter-status" id="filter-status" role="status">Showing 5 of 5 projects</p>
+
+      <article class="project" id="trace" data-category="fullstack">
+        <div class="project-summary">
+          <h2 class="project-name">TRACE 2.0</h2>
+          <div>
+            <p class="project-blurb">API testing and observability platform.</p>
+            <span class="project-status">In development</span>
+          </div>
+          <button type="button" class="details-toggle" aria-expanded="false" aria-controls="trace-details"><span class="details-label">Show details</span><span class="sr-only"> for TRACE 2.0</span></button>
+        </div>
+        <div class="project-details" id="trace-details">
+          <div class="details-grid">
+            <div>
+              <h3>About</h3>
+              <p>A platform for testing APIs and observing how they behave. It is still being developed.</p>
+              <p><a class="button" href="https://safanayaab06.github.io/relayapi-integrated/" target="_blank" rel="noopener noreferrer">Visit TRACE 2.0<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <h3>Built with</h3>
+              <ul class="stack">
+                <li><strong>React and Vite</strong>: interface</li>
+                <li><strong>Node.js and Express</strong>: server</li>
+                <li><strong>PostgreSQL</strong>: database</li>
+                <li><strong>JWT</strong>: authentication</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="atmosiq" data-category="frontend">
+        <div class="project-summary">
+          <h2 class="project-name">AtmosIQ</h2>
+          <div>
+            <p class="project-blurb">Weather dashboard with current weather and a five-day forecast.</p>
+            <span class="project-status">Deployed</span>
+          </div>
+          <button type="button" class="details-toggle" aria-expanded="false" aria-controls="atmosiq-details"><span class="details-label">Show details</span><span class="sr-only"> for AtmosIQ</span></button>
+        </div>
+        <div class="project-details" id="atmosiq-details">
+          <div class="details-grid">
+            <div>
+              <h3>About</h3>
+              <p>Shows current conditions and the forecast for the next five days, using data from OpenWeather.</p>
+              <p><a class="button" href="https://wd3weatherappbyte-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">Open AtmosIQ<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <h3>Built with</h3>
+              <ul class="stack">
+                <li><strong>React</strong>: interface</li>
+                <li><strong>JavaScript</strong>: application logic</li>
+                <li><strong>OpenWeather API</strong>: weather data</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="visualvault" data-category="frontend">
+        <div class="project-summary">
+          <h2 class="project-name">VisualVault</h2>
+          <div>
+            <p class="project-blurb">Browser-based image library.</p>
+
+          </div>
+          <button type="button" class="details-toggle" aria-expanded="false" aria-controls="visualvault-details"><span class="details-label">Show details</span><span class="sr-only"> for VisualVault</span></button>
+        </div>
+        <div class="project-details" id="visualvault-details">
+          <div class="details-grid">
+            <div>
+              <h3>About</h3>
+              <p>An image library with collections, uploads, search, favourites and a lightbox viewer.</p>
+              <p class="pending">Repository link not yet added</p>
+            </div>
+            <div>
+              <h3>Built with</h3>
+              <ul class="stack">
+                <li><strong>React and TypeScript</strong>: interface</li>
+                <li><strong>Vite</strong>: build tool</li>
+                <li><strong>localStorage</strong>: saving data in the visitor's browser</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="lectureflow" data-category="fullstack ai">
+        <div class="project-summary">
+          <h2 class="project-name">LectureFlow AI</h2>
+          <div>
+            <p class="project-blurb">Academic learning assistant.</p>
+            <span class="project-status">In development</span>
+          </div>
+          <button type="button" class="details-toggle" aria-expanded="false" aria-controls="lectureflow-details"><span class="details-label">Show details</span><span class="sr-only"> for LectureFlow AI</span></button>
+        </div>
+        <div class="project-details" id="lectureflow-details">
+          <div class="details-grid">
+            <div>
+              <h3>About</h3>
+              <p>For lecture transcription, searchable notes and study tracking. It is not yet complete.</p>
+              <p class="pending">No public link yet</p>
+            </div>
+            <div>
+              <h3>Built with</h3>
+              <ul class="stack">
+                <li><strong>React, TypeScript and Vite</strong>: interface</li>
+                <li><strong>Tailwind CSS</strong>: styling</li>
+                <li><strong>Django REST Framework</strong>: API</li>
+                <li><strong>Whisper</strong>: speech-to-text</li>
+                <li><strong>Ollama</strong>: running language models locally</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="design-hub" data-category="unconfirmed">
+        <div class="project-summary">
+          <h2 class="project-name">Senior Fullstack Design Hub</h2>
+          <div>
+            <p class="project-blurb"><span class="pending">Placeholder: description to be confirmed</span></p>
+
+          </div>
+          <button type="button" class="details-toggle" aria-expanded="false" aria-controls="design-hub-details"><span class="details-label">Show details</span><span class="sr-only"> for Senior Fullstack Design Hub</span></button>
+        </div>
+        <div class="project-details" id="design-hub-details">
+          <div class="details-grid">
+            <div>
+              <h3>About</h3>
+              <p>A separate project. Its description will be added once it has been confirmed.</p>
+              <p><a class="button button--line" href="https://replit.com/@nayaabsafa/Senior-Fullstack-Design-Hub" target="_blank" rel="noopener noreferrer">Open on Replit<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <h3>Built with</h3>
+              <p class="pending">Technology stack to be confirmed</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Safa Nayaab Nabeel</p>
+        <p class="footer-note">Hassan, Karnataka, India. &copy; 2026</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:safanayaab06@gmail.com">Email</a></li>
+        <li><a href="https://github.com/safanayaab06" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/safa-nayaab-nabeel-390207432/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" aria-label="Back to top">Top</button>
+
+  <!-- jQuery is stored locally so the site also works without internet -->
+  <script src="js/vendor/jquery-3.6.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>

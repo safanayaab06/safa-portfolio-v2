@@ -1,0 +1,208 @@
+/* ==========================================================================
+   base.css
+   Shared by every page: fonts, design tokens, typography, header,
+   navigation, buttons, footer and page transitions.
+   ========================================================================== */
+
+/* ---------- Fonts (bundled locally so the site works offline) ---------- */
+@font-face { font-family: "Cardo"; src: url("../assets/fonts/Cardo-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cardo"; src: url("../assets/fonts/Cardo-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../assets/fonts/DMSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../assets/fonts/DMSans-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../assets/fonts/DMSans-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+/* ---------- Design tokens: change a colour or font here, once ---------- */
+:root {
+  --ivory: #f5f0e4;
+  --ivory-deep: #ebe2d1;
+  --charcoal: #26221f;
+  --charcoal-soft: #5a524b;
+  --oxblood: #6a1522;
+  --oxblood-deep: #43101a;
+  --rule: #d2c5ad;
+
+  --serif: "Cardo", "Iowan Old Style", Georgia, serif;
+  --sans: "DM Sans", "Segoe UI", Arial, sans-serif;
+
+  --max: 76rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --space-section: clamp(3.5rem, 8vw, 7rem);
+}
+
+/* ---------- Reset and typography ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+main { flex: 1 0 auto; display: block; }
+main:focus { outline: none; }
+
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: 1.6rem; }
+
+p { margin: 0 0 1.1em; max-width: 65ch; }
+
+a { color: var(--oxblood); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 3px; }
+::selection { background: var(--oxblood); color: var(--ivory); }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Text meant only for screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--oxblood); color: var(--ivory); padding: 0.6rem 1rem;
+}
+.skip-link:focus { top: 0.75rem; }
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--ivory);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.site-header.is-scrolled { border-bottom-color: var(--rule); }
+
+.header-inner {
+  display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between;
+  gap: 0 1.5rem; min-height: 5rem;
+}
+
+.brand {
+  font-family: var(--serif); font-size: 1.4rem; line-height: 1.2;
+  color: var(--charcoal); text-decoration: none;
+}
+
+.site-nav ul {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 0 1.6rem;
+  list-style: none; margin: 0; padding: 0;
+}
+.site-nav a {
+  display: block; padding: 0.6rem 0;
+  color: var(--charcoal); text-decoration: none; font-size: 0.95rem;
+  border-bottom: 3px solid transparent;
+}
+.site-nav a:hover { color: var(--oxblood); }
+/* Active page indicator (also works when JavaScript is off) */
+.site-nav a[aria-current="page"] { color: var(--oxblood); font-weight: 500; border-bottom-color: var(--oxblood); }
+
+/* The sliding underline is created by main.js on wide screens */
+.nav-indicator { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--oxblood); pointer-events: none; }
+.has-indicator .site-nav a[aria-current="page"] { border-bottom-color: transparent; }
+
+.menu-toggle { display: none; }
+
+/* ---------- Buttons and links ---------- */
+.button {
+  display: inline-block;
+  font: 500 0.95rem/1.2 var(--sans);
+  padding: 0.95rem 1.5rem;
+  border: 1px solid var(--oxblood);
+  border-radius: 2px;
+  background: var(--oxblood); color: var(--ivory);
+  text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.button:hover { background: var(--oxblood-deep); text-decoration: none; }
+.button--line { background: transparent; color: var(--oxblood); }
+.button--line:hover { background: var(--oxblood); color: var(--ivory); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 1.75rem; }
+
+.text-link { font-weight: 500; }
+
+/* ---------- Page heading used on every page except Home ---------- */
+.page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1rem 3rem; align-items: end;
+  padding-top: clamp(2.5rem, 7vw, 5.5rem);
+  padding-bottom: 2rem;
+}
+.page-title { font-size: clamp(3.5rem, 11vw, 8rem); line-height: 0.95; margin: 0; }
+.standfirst {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.45;
+  margin: 0; max-width: 34ch;
+}
+.page-body {
+  padding-top: clamp(2rem, 5vw, 4rem); padding-bottom: var(--space-section);
+  /* a 1px rule drawn across the text column only */
+  background: linear-gradient(var(--charcoal), var(--charcoal)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+}
+
+/* Two-column editorial block: a narrow heading beside wider content */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1rem 3rem;
+}
+.split > h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+.split + .split { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 3rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--oxblood-deep); color: var(--ivory); padding: 3rem 0 2.5rem; }
+.site-footer a { color: var(--ivory); }
+.site-footer :focus-visible { outline-color: var(--ivory); }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; align-items: flex-end; }
+.footer-name { font-family: var(--serif); font-size: 2rem; line-height: 1.2; margin: 0 0 0.25rem; }
+.footer-note { margin: 0; font-size: 0.9rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; list-style: none; margin: 0; padding: 0; }
+
+/* ---------- Back-to-top button (shown by main.js after scrolling) ---------- */
+.to-top {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40;
+  min-width: 3.5rem; min-height: 3rem; padding: 0.5rem 0.9rem;
+  font: 500 0.9rem var(--sans);
+  background: var(--charcoal); color: var(--ivory);
+  border: 1px solid var(--ivory); border-radius: 2px; cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(0.75rem);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+
+/* ---------- Page transitions ---------- */
+main { animation: page-in 0.35s ease both; transition: opacity 0.18s ease; }
+.is-leaving main { opacity: 0; animation: none; }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Respect the visitor's motion setting ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Safa Nayaab Nabeel</title>
+  <meta name="description" content="Contact Safa Nayaab Nabeel by email, GitHub or LinkedIn.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <!-- Shared styles: base, then page layouts, then responsive and print rules -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/head.js"></script>
+</head>
+<body class="page-contact">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: the same navigation appears on all seven pages.
+       aria-current="page" marks the active page. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Safa Nayaab Nabeel</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap page-head">
+      <h1 class="page-title">Contact</h1>
+      <p class="standfirst">Email is the most direct way to reach me.</p>
+    </div>
+
+    <div class="wrap page-body contact-grid">
+      <ul class="direct">
+        <li><span>Email</span><a href="mailto:safanayaab06@gmail.com">safanayaab06@gmail.com</a></li>
+        <li><span>GitHub</span><a href="https://github.com/safanayaab06" target="_blank" rel="noopener noreferrer">safanayaab06<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/safa-nayaab-nabeel-390207432/" target="_blank" rel="noopener noreferrer">Safa Nayaab Nabeel<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><span>Based in</span><strong>Hassan, Karnataka, India</strong></li>
+      </ul>
+
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Write a message</h2>
+        <p class="form-note">This website has no server, so the form does not send anything by itself. It checks your message and prepares an email that you send from your own email app.</p>
+        <noscript><p>The form needs JavaScript. Please email <a href="mailto:safanayaab06@gmail.com">safanayaab06@gmail.com</a> instead.</p></noscript>
+
+        <!-- Validated in js/contact.js. novalidate lets our messages replace the browser's. -->
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+            <span class="field-error" id="name-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="email-error">
+            <span class="field-error" id="email-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" maxlength="120" required aria-describedby="subject-error">
+            <span class="field-error" id="subject-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" maxlength="1000" required aria-describedby="message-error message-count"></textarea>
+            <span class="field-error" id="message-error" aria-live="polite"></span>
+            <span class="field-hint" id="message-count">0 of 1000 characters</span>
+          </div>
+          <button type="submit" class="button">Prepare email</button>
+          <p class="form-summary" id="form-summary" role="alert"></p>
+        </form>
+
+        <div class="ready" id="ready">
+          <h3 id="ready-title" tabindex="-1">Your email is ready. It has not been sent yet.</h3>
+          <pre id="preview"></pre>
+          <div class="actions">
+            <a class="button" id="mail-link" href="mailto:safanayaab06@gmail.com">Open in my email app</a>
+            <button type="button" class="button button--line" id="copy-message">Copy message</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Safa Nayaab Nabeel</p>
+        <p class="footer-note">Hassan, Karnataka, India. &copy; 2026</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:safanayaab06@gmail.com">Email</a></li>
+        <li><a href="https://github.com/safanayaab06" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/safa-nayaab-nabeel-390207432/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" aria-label="Back to top">Top</button>
+
+  <!-- jQuery is stored locally so the site also works without internet -->
+  <script src="js/vendor/jquery-3.6.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

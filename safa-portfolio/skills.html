@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills | Safa Nayaab Nabeel</title>
+  <meta name="description" content="Technologies Safa Nayaab Nabeel has used, grouped by category and linked to projects.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <!-- Shared styles: base, then page layouts, then responsive and print rules -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/head.js"></script>
+</head>
+<body class="page-skills">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: the same navigation appears on all seven pages.
+       aria-current="page" marks the active page. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Safa Nayaab Nabeel</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="skills.html" aria-current="page">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap page-head">
+      <h1 class="page-title">Skills</h1>
+      <p class="standfirst">Tools and technologies, each listed with the work it appears in.</p>
+    </div>
+
+    <div class="wrap page-body">
+      <!-- Category tabs, controlled by js/skills.js -->
+      <div class="skills-layout">
+        <div class="tablist" role="tablist" aria-label="Skill categories" aria-orientation="vertical">
+          <button type="button" class="tab" role="tab" id="tab-languages" aria-controls="panel-languages" aria-selected="true" tabindex="0">Languages</button>
+          <button type="button" class="tab" role="tab" id="tab-frontend" aria-controls="panel-frontend" aria-selected="false" tabindex="-1">Frontend</button>
+          <button type="button" class="tab" role="tab" id="tab-backend" aria-controls="panel-backend" aria-selected="false" tabindex="-1">Backend</button>
+          <button type="button" class="tab" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Data and access</button>
+          <button type="button" class="tab" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1">APIs and AI tools</button>
+        </div>
+        <div>
+          <section class="panel" role="tabpanel" id="panel-languages" aria-labelledby="tab-languages" tabindex="0">
+            <h2>Languages</h2>
+            <ul class="skill-list">
+              <li><span class="skill-name">Python</span><span class="skill-use"><a href="projects.html#lectureflow">LectureFlow AI</a>, through Django</span></li>
+              <li><span class="skill-name">JavaScript</span><span class="skill-use"><a href="projects.html#atmosiq">AtmosIQ</a>, this website</span></li>
+              <li><span class="skill-name">TypeScript</span><span class="skill-use"><a href="projects.html#visualvault">VisualVault</a>, <a href="projects.html#lectureflow">LectureFlow AI</a></span></li>
+              <li><span class="skill-name">HTML5</span><span class="skill-use">This website</span></li>
+              <li><span class="skill-name">CSS3</span><span class="skill-use">This website</span></li>
+            </ul>
+          </section>
+          <section class="panel" role="tabpanel" id="panel-frontend" aria-labelledby="tab-frontend" tabindex="0">
+            <h2>Frontend</h2>
+            <ul class="skill-list">
+              <li><span class="skill-name">React</span><span class="skill-use"><a href="projects.html#trace">TRACE 2.0</a>, <a href="projects.html#atmosiq">AtmosIQ</a>, <a href="projects.html#visualvault">VisualVault</a>, <a href="projects.html#lectureflow">LectureFlow AI</a></span></li>
+              <li><span class="skill-name">Vite</span><span class="skill-use"><a href="projects.html#trace">TRACE 2.0</a>, <a href="projects.html#visualvault">VisualVault</a>, <a href="projects.html#lectureflow">LectureFlow AI</a></span></li>
+              <li><span class="skill-name">Tailwind CSS</span><span class="skill-use"><a href="projects.html#lectureflow">LectureFlow AI</a></span></li>
+              <li><span class="skill-name">jQuery</span><span class="skill-use">This website</span></li>
+            </ul>
+          </section>
+          <section class="panel" role="tabpanel" id="panel-backend" aria-labelledby="tab-backend" tabindex="0">
+            <h2>Backend</h2>
+            <ul class="skill-list">
+              <li><span class="skill-name">Node.js</span><span class="skill-use"><a href="projects.html#trace">TRACE 2.0</a></span></li>
+              <li><span class="skill-name">Express</span><span class="skill-use"><a href="projects.html#trace">TRACE 2.0</a></span></li>
+              <li><span class="skill-name">Django (fundamentals)</span><span class="skill-use"><a href="projects.html#lectureflow">LectureFlow AI</a></span></li>
+              <li><span class="skill-name">Django REST Framework</span><span class="skill-use"><a href="projects.html#lectureflow">LectureFlow AI</a></span></li>
+            </ul>
+          </section>
+          <section class="panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0">
+            <h2>Data and access</h2>
+            <ul class="skill-list">
+              <li><span class="skill-name">PostgreSQL</span><span class="skill-use"><a href="projects.html#trace">TRACE 2.0</a></span></li>
+              <li><span class="skill-name">JSON Web Tokens</span><span class="skill-use"><a href="projects.html#trace">TRACE 2.0</a></span></li>
+              <li><span class="skill-name">localStorage</span><span class="skill-use"><a href="projects.html#visualvault">VisualVault</a></span></li>
+            </ul>
+          </section>
+          <section class="panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" tabindex="0">
+            <h2>APIs and AI tools</h2>
+            <ul class="skill-list">
+              <li><span class="skill-name">OpenWeather API</span><span class="skill-use"><a href="projects.html#atmosiq">AtmosIQ</a></span></li>
+              <li><span class="skill-name">Whisper</span><span class="skill-use"><a href="projects.html#lectureflow">LectureFlow AI</a></span></li>
+              <li><span class="skill-name">Ollama</span><span class="skill-use"><a href="projects.html#lectureflow">LectureFlow AI</a></span></li>
+            </ul>
+          </section>
+          <p class="skill-use" style="margin-top: 1.5rem;">TRACE 2.0 and LectureFlow AI are still in development.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Safa Nayaab Nabeel</p>
+        <p class="footer-note">Hassan, Karnataka, India. &copy; 2026</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:safanayaab06@gmail.com">Email</a></li>
+        <li><a href="https://github.com/safanayaab06" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/safa-nayaab-nabeel-390207432/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" aria-label="Back to top">Top</button>
+
+  <!-- jQuery is stored locally so the site also works without internet -->
+  <script src="js/vendor/jquery-3.6.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/skills.js"></script>
+</body>
+</html>
